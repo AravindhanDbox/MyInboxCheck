@@ -1,0 +1,20 @@
+<div class="items-container">
+  <h2>Items</h2>
+
+  <div class="add-form">
+    <input [(ngModel)]="newName" placeholder="Item name" />
+    <input [(ngModel)]="newDescription" placeholder="Description" />
+    <button (click)="addItem()">Add Item</button>
+  </div>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="loading">Loading...</p>
+
+  <ul *ngIf="!loading">
+    <li *ngFor="let item of items">
+      <strong>{{ item.name }}</strong> - {{ item.description }}
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && items.length === 0">No items yet. Add one above!</p>
+</div>
